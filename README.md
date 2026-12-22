@@ -23,7 +23,7 @@ Partieprotokolle (`kifu*.typ`) als PDF gebaut werden.
 
 `npm run check` erzeugt die Binding-Typen (`wrangler types`) und prüft alles mit `astro check`.
 
-Lokal im Worker-Runtime testen (mit lokaler D1-Datenbank):
+Lokal im Worker-Runtime testen:
 
 ```bash
 npm run build && npm run preview
@@ -33,7 +33,6 @@ npm run build && npm run preview
 
 - `src/pages/index.astro` – Startseite
 - `infos/` – Informationsseiten (Über die AG, Spielmaterial, Online-Go, Partieprotokoll)
-- `src/pages/api/zeit.ts` – Ergebnis der beendeten Terminumfrage (nur lesend, Cloudflare D1)
 - `src/pages/impressum.md` – Impressum und Datenschutz
 - `src/pages/kifu/[file].ts` – baut die Partieprotokoll-PDFs aus `kifu*.typ`
 - `flyer/` – Werbeflyer (Typst), siehe `flyer/README.md`
@@ -41,34 +40,16 @@ npm run build && npm run preview
 ## Deployment (Cloudflare Workers)
 
 Die Seite läuft als Cloudflare Worker `go-ag` (Konfiguration in `wrangler.jsonc`). Alle Seiten
-werden beim Build vorgerendert, nur `/api/zeit` läuft zur Laufzeit.
+werden beim Build vorgerendert.
 
 ### Einmalig einrichten
 
-1. **Datenbank:** `go-ag` existiert bereits (Rechtsraum EU) und ist in `wrangler.jsonc` per ID
-   gebunden. Für eine neue Datenbank: `npx wrangler d1 create <name> --jurisdiction=eu`
-   und die ID in `wrangler.jsonc` eintragen. Der Rechtsraum lässt sich später nicht ändern.
-
-2. **Worker mit GitHub verbinden:** *Workers & Pages* → *Create* → *Import a repository* →
+1. **Worker mit GitHub verbinden:** *Workers & Pages* → *Create* → *Import a repository* →
    `levino/go-ag`. Build command `npm run build`, Deploy command `npx wrangler deploy`.
 
-3. **Domain umziehen:** `go-ag.levinkeller.de` im alten Pages-Projekt entfernen und beim Worker
+2. **Domain umziehen:** `go-ag.levinkeller.de` im alten Pages-Projekt entfernen und beim Worker
    unter *Settings* → *Domains & Routes* als Custom Domain eintragen. Danach das Pages-Projekt
    löschen.
-
-### Terminumfrage (beendet)
-
-Im D1-Dashboard (*Console*) oder per Wrangler:
-
-```bash
-npx wrangler d1 execute go-ag --remote --command "SELECT COUNT(*) AS stimmen, SUM(montag) AS montag, SUM(dienstag) AS dienstag, SUM(freitag) AS freitag FROM stimmen"
-```
-
-Der Termin steht fest, die Stimmen sind noch zu löschen (so steht es im Impressum):
-
-```bash
-npx wrangler d1 execute go-ag --remote --command "DELETE FROM stimmen"
-```
 
 ## Lizenz
 
