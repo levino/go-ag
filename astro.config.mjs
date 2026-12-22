@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config'
 import appCss from './src/styles/app.css?url'
 
 // Läuft als Cloudflare Worker (siehe wrangler.jsonc). Alle Seiten werden beim Build
-// vorgerendert; nur das Umfrage-Ergebnis (src/pages/api/zeit.ts) läuft zur Laufzeit.
+// vorgerendert.
 export default defineConfig({
   site: 'https://go-ag.levinkeller.de',
   adapter: cloudflare({
