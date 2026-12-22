@@ -16,9 +16,9 @@
 
 // --- Inhalt, der sich ändern kann ---------------------------------------------
 
-// Erster Termin, z. B. "8. Januar 2027". Solange `none`, steht auf dem Flyer ein
+// Erster Termin, z. B. [15.~Januar 2027]. Solange `none`, steht auf dem Flyer ein
 // gelb markierter Platzhalter – so nicht drucken!
-#let start-date = none
+#let start-date = [15.~Januar 2027]
 
 #let website = "go-ag.levinkeller.de"
 #let website-url = "https://" + website // Ziel des QR-Codes
