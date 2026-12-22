@@ -6,8 +6,10 @@
 - Seite 1 Vorderseite, Seite 2 Rückseite; alle Schriften eingebettet
 - Texte ≥ 12 mm vom Endformatrand
 
-Der QR-Code zeigt auf `https://go-ag.levinkeller.de/zeit`, die Terminumfrage der Webseite
-(`src/pages/zeit.astro`, gespeichert über `src/pages/api/zeit.ts` in Cloudflare D1).
+Der QR-Code zeigt auf die Startseite `https://go-ag.levinkeller.de`.
+
+Der erste Termin steht als `start-date` oben in `flyer.typ`. Solange dort `none` steht, druckt der
+Flyer einen gelb markierten Platzhalter und ist nicht druckfertig.
 
 Neu erzeugen (Schriften Carlito und IPAGothic müssen installiert sein,
 Debian: `fonts-crosextra-carlito fonts-ipafont-gothic`):

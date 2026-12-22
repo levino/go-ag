@@ -16,10 +16,12 @@
 
 // --- Inhalt, der sich ändern kann ---------------------------------------------
 
-// Terminumfrage auf der AG-Webseite (src/pages/zeit.astro).
-#let survey-url = "https://go-ag.levinkeller.de/zeit"
-#let survey-url-short = "go-ag.levinkeller.de/zeit"
+// Erster Termin, z. B. [15.~Januar 2027]. Solange `none`, steht auf dem Flyer ein
+// gelb markierter Platzhalter – so nicht drucken!
+#let start-date = [15.~Januar 2027]
+
 #let website = "go-ag.levinkeller.de"
+#let website-url = "https://" + website // Ziel des QR-Codes
 
 // --- Format -------------------------------------------------------------------
 
@@ -65,7 +67,11 @@
   }
 }
 
-#let qr-box(size, pad) = box(fill: white, inset: pad, radius: 2mm, qrcode(survey-url, options: (fg-color: ink), width: size))
+#let qr-box(size, pad) = box(fill: white, inset: pad, radius: 2mm, qrcode(website-url, options: (fg-color: ink), width: size))
+
+#let start = if start-date == none {
+  box(fill: cmyk(0%, 10%, 90%, 0%), inset: (x: 1.2mm), outset: (y: 0.8mm), text(fill: ink, weight: "bold")[Startdatum folgt])
+} else { [*#start-date*] }
 
 #let h2(body) = block(above: 1.3em, below: 0.6em, text(weight: "bold", size: 17pt, fill: red-dark, body))
 
@@ -123,16 +129,16 @@
 #at(edge, bleed + 46mm, block(width: text-w)[
   #text(size: 20pt, weight: "bold")[Eines der ältesten Strategiespiele der Welt – \ für dich, wenn du gern tief nachdenkst.]
   #v(3mm)
-  #text(size: 14pt)[Go stammt aus China, ist über 2500 Jahre alt und wird bis heute in ganz Ostasien gespielt (Weiqi, Baduk). Die Regeln lernst du in fünf Minuten – und hast danach ein Leben lang zu entdecken.]
+  #text(size: 14pt)[Go stammt aus China, ist über 2500 Jahre alt und wird in ganz Ostasien gespielt (Weiqi, Baduk). Die Regeln lernst du in fünf Minuten, danach gibt es ein Leben lang Neues zu entdecken.]
+  #v(2mm)
 
-  #set text(size: 14pt)
+  #set text(size: 13.5pt)
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 9mm,
     row-gutter: 5mm,
     [
-      #h2[Ist Go etwas für dich?]
-      Bestimmt, wenn du …
+      #h2[Go passt zu dir, wenn du …]
       - stundenlang an einer Sache tüfteln kannst,
       - Zahlen, Muster und Rätsel liebst,
       - immer noch eine Frage mehr hast,
@@ -140,10 +146,10 @@
       - lieber selbst denkst, als dir etwas vorsagen zu lassen,
       - gern still und konzentriert arbeitest.
       #v(0.4em)
-      Die AG ist *offen für alle Klassen* – bring gern auch deine Eltern mit! Lehrer:innen und Mitarbeiter:innen sind ebenso willkommen. Und wenn du schon Go spielst: Komm vorbei und hilf mit!
+      Die AG ist *offen für alle Klassen* – bring gern auch deine Eltern mit! Lehrer:innen und Mitarbeiter:innen sind ebenso willkommen. Wenn du schon Go spielst, komm vorbei und hilf mit!
     ],
     [
-      #h2[Warum gerade Go?]
+      #h2[Das Besondere an Go]
       - *Kein Glück, nichts Verborgenes:* Alles liegt offen auf dem Brett. Es zählt nur dein eigenes Denken.
       - *Unerschöpflich:* Es gibt rund 2 · 10#super[170] mögliche Stellungen – unvorstellbar viel mehr, als das Universum Atome hat.
       - *Echte Mathematik:* Die Mathematiker Berlekamp und Wolfe haben für das Go-Endspiel eine eigene Theorie entwickelt.
@@ -162,12 +168,12 @@
       - Die Regeln lernst du vor Ort, Einstieg jederzeit.
       - Regelmäßig unterrichtet ein Lehrer vom Go-Verein Hannover.
       - Bretter und Steine sind da.
-      - Später: Ausflüge, z.~B. zum Messeturnier.
+      - Ausflüge, z.~B. zum Messeturnier.
     ],
   )
 ])
 
-// Umfrage-Band
+// Termin-Band
 #{
   let band-h = bleed + 52mm
   let qr-size = 38mm
@@ -175,11 +181,12 @@
   at(page-w - edge - qr-size - 3mm, page-h - bleed - 7mm - qr-size - 3mm, qr-box(qr-size, 3mm))
   at(edge, page-h - band-h + 7mm, block(width: text-w - qr-size - 14mm)[
     #set text(fill: white)
-    #text(weight: "bold", size: 30pt)[Wann hast du Zeit?]
-    #v(2mm)
-    #par(leading: 0.5em, text(size: 15pt)[Die AG soll künftig *montags, dienstags oder freitags von 14 bis 16 Uhr* stattfinden. Scann den Code und kreuz an, welche Tage dir passen – dauert nur eine Minute!])
-    #v(4mm)
-    #text(weight: "bold", size: 14pt, survey-url-short)
+    #text(weight: "bold", size: 32pt)[Freitags, 14 bis 16 Uhr]
+    #v(1mm)
+    #par(leading: 0.55em, text(size: 15pt)[in der Schulbibliothek. Erster Termin: #start \
+      Komm einfach vorbei! Mehr zur AG:])
+    #v(3mm)
+    #text(weight: "bold", size: 16pt, website)
   ])
 }
 
@@ -195,22 +202,25 @@
   #text(size: 14pt)[Go ist mehr als ein Denkspiel. Du spielst es mit den Händen, am Brett, mit jemandem, der dir gegenübersitzt – und alle lernen voneinander.]
 
   #set text(size: 14pt)
-  #block(height: 190mm, columns(2, gutter: 8mm)[
+  #v(2mm)
+  #grid(columns: (1fr, 1fr), column-gutter: 9mm, [
     #h2[Mit Händen und Augen]
     Das Holzbrett, die glatten, kühlen Steine, das leise Klacken, wenn du einen Stein setzt: Go ist ein sinnliches Spiel. Traditionell werden in Japan die weißen Steine aus Muschelschalen geschnitten, die schwarzen aus Schiefer. Auf dem Brett entstehen Formen: Gruppen von Steinen leben oder sterben, manche Formen sind stark und schön, andere plump. Go schult dein Gefühl für Gestalt ebenso wie das Rechnen. Und jeder Gedanke wird zur Tat: Einen gesetzten Stein nimmst du nicht zurück.
 
     #h2[Spielen ohne Bildschirm]
     Für Go brauchst du kein Gerät, keinen Strom und kein Konto – nur ein Brett, Steine und ein Gegenüber. In China nennt man Go auch #box[手談], „Gespräch mit den Händen“: Zwei Menschen verständigen sich Zug um Zug, ganz ohne Worte. Nach der Partie wird dann geredet: Ihr spielt sie gemeinsam nach und erzählt euch, was ihr gedacht habt.
 
+  ], [
     #h2[Alle lernen von allen]
     In der AG lernst du von denen, die schon länger dabei sind. Sobald du die Regeln verstanden hast, erklärst du sie dem nächsten Kind – und merkst dabei, wie viel du selbst schon gelernt hast. So bist du erst Schüler:in und mit der Zeit selbst Lehrer:in, ähnlich wie bei den Patenschaften, mit denen an vielen Waldorfschulen ältere Schüler:innen die Erstklässler begleiten.
 
     Dank Vorgabesteinen kannst du mit allen spielen: mit Erwachsenen, mit Anfänger:innen, mit Erfahrenen. Und die Go-Rätsel bekommst du passend zu deiner Spielstärke – auch wenn du schon sehr weit bist, findest du immer eine neue Herausforderung.
-    #quote-box[„Was gelehrt und erzogen werden soll, das soll nur aus der Erkenntnis des werdenden Menschen und seiner individuellen Anlagen entnommen sein.“][Rudolf Steiner, „Freie Schule und Dreigliederung“ (GA 24)]
 
     #h2[Was nebenbei wächst]
     Jede Partie beginnt mit einem Gruß und endet mit einem Dank. Dazwischen übst du Geduld und Konzentration, Gewinnen ohne Triumph und Verlieren, ohne den Mut zu verlieren – denn jede Niederlage zeigt dir, was du beim nächsten Mal anders machen kannst.
   ])
+  #v(3mm)
+  #quote-box[„Was gelehrt und erzogen werden soll, das soll nur aus der Erkenntnis des werdenden Menschen und seiner individuellen Anlagen entnommen sein.“][Rudolf Steiner, „Freie Schule und Dreigliederung“ (GA 24)]
 ])
 
 // Praktisches
@@ -227,7 +237,7 @@
       [
         #text(weight: "bold", size: 15pt)[Gut zu wissen]
         #v(1.5mm)
-        *Neuer Termin:* montags, dienstags oder freitags, 14–16 Uhr in der Schulbibliothek – welcher Tag es wird, entscheidet die Umfrage. \
+        *Termin:* freitags, 14–16 Uhr, in der Schulbibliothek. Erster Termin: #start \
         *Kostenlos*; bei fester Anmeldung 10~€ Startbeitrag, gelegentlich Kopiergeld für Rätsel.
       ],
       [
@@ -240,7 +250,7 @@
       align(center)[
         #qr-box(qr-size, 2mm)
         #v(1mm)
-        #text(size: 9.5pt)[Umfrage]
+        #text(size: 9.5pt)[Webseite der AG]
       ],
     )
   ])

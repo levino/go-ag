@@ -33,8 +33,7 @@ npm run build && npm run preview
 
 - `src/pages/index.astro` – Startseite
 - `infos/` – Informationsseiten (Über die AG, Spielmaterial, Online-Go, Partieprotokoll)
-- `src/pages/zeit.astro` – Terminumfrage (Ziel des QR-Codes auf dem Flyer)
-- `src/pages/api/zeit.ts` – Umfrage-API, speichert in Cloudflare D1
+- `src/pages/api/zeit.ts` – Ergebnis der beendeten Terminumfrage (nur lesend, Cloudflare D1)
 - `src/pages/impressum.md` – Impressum und Datenschutz
 - `src/pages/kifu/[file].ts` – baut die Partieprotokoll-PDFs aus `kifu*.typ`
 - `flyer/` – Werbeflyer (Typst), siehe `flyer/README.md`
@@ -57,17 +56,15 @@ werden beim Build vorgerendert, nur `/api/zeit` läuft zur Laufzeit.
    unter *Settings* → *Domains & Routes* als Custom Domain eintragen. Danach das Pages-Projekt
    löschen.
 
-Die Tabelle `stimmen` legt die API beim ersten Aufruf selbst an.
-
-### Auswerten
+### Terminumfrage (beendet)
 
 Im D1-Dashboard (*Console*) oder per Wrangler:
 
 ```bash
-npx wrangler d1 execute go-ag --remote --command "SELECT COUNT(*) AS stimmen, SUM(montag) AS montag, SUM(dienstag) AS dienstag FROM stimmen"
+npx wrangler d1 execute go-ag --remote --command "SELECT COUNT(*) AS stimmen, SUM(montag) AS montag, SUM(dienstag) AS dienstag, SUM(freitag) AS freitag FROM stimmen"
 ```
 
-Sobald der Termin feststeht, die Stimmen löschen (so steht es im Impressum):
+Der Termin steht fest, die Stimmen sind noch zu löschen (so steht es im Impressum):
 
 ```bash
 npx wrangler d1 execute go-ag --remote --command "DELETE FROM stimmen"

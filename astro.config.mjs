@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config'
 import appCss from './src/styles/app.css?url'
 
 // Läuft als Cloudflare Worker (siehe wrangler.jsonc). Alle Seiten werden beim Build
-// vorgerendert; nur die Umfrage-API (src/pages/api/zeit.ts) läuft zur Laufzeit.
+// vorgerendert; nur das Umfrage-Ergebnis (src/pages/api/zeit.ts) läuft zur Laufzeit.
 export default defineConfig({
   site: 'https://go-ag.levinkeller.de',
   adapter: cloudflare({
@@ -25,6 +25,8 @@ export default defineConfig({
     '/spielmaterial': '/infos/spielmaterial',
     '/online-go': '/infos/online-go',
     '/kifu': '/infos/kifu',
+    // Beendete Terminumfrage (Link aus der Elternmail)
+    '/zeit': '/infos/ueber-die-ag',
   },
   integrations: [
     shipyard({
@@ -36,7 +38,6 @@ export default defineConfig({
       onBrokenLinks: 'throw',
       navigation: {
         infos: { label: 'Informationen', href: '/infos/ueber-die-ag' },
-        zeit: { label: 'Terminumfrage', href: '/zeit' },
         impressum: { label: 'Impressum', href: '/impressum' },
       },
       footer: {
@@ -49,7 +50,6 @@ export default defineConfig({
               { label: 'Spielmaterial', to: '/infos/spielmaterial' },
               { label: 'Online Go', to: '/infos/online-go' },
               { label: 'Partieprotokoll', to: '/infos/kifu' },
-              { label: 'Terminumfrage', to: '/zeit' },
             ],
           },
           {

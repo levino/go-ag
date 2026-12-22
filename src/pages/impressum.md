@@ -34,7 +34,7 @@ Die Nutzung dieser Webseite ist in der Regel ohne Angabe personenbezogener Daten
 
 ### Terminumfrage
 
-Bei der [Terminumfrage](/zeit) speichern wir die Klasse, die angekreuzten Wochentage und – nur wenn Du ihn angibst – einen Vornamen. Die Angaben liegen in einer Datenbank bei Cloudflare und werden ausschließlich genutzt, um einen Termin für die AG zu finden. Sobald der Termin feststeht, werden sie gelöscht.
+Die Terminumfrage ist beendet, es werden keine neuen Angaben mehr erfasst. Gespeichert wurden die Klasse, die angekreuzten Wochentage und – nur wenn angegeben – ein Vorname. Die Angaben liegen in einer Datenbank bei Cloudflare, wurden ausschließlich genutzt, um einen Termin für die AG zu finden, und werden gelöscht.
 
 ## Hinweis zur Go-AG
 
